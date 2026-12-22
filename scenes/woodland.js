@@ -1,4 +1,4 @@
-const THEME={id:'woodland',name:'Christmas Snowfall Quiet Wood',title:'The Quiet Wood',
+const THEME={id:'woodland',name:'Christmas Snowfall Quiet Wood',title:'The Quiet Wood',sound:'wood',
   sky:{c0:[.14,.28,.38],c1:[.03,.10,.19],c2:[.008,.025,.075],aA:[.25,1,.7],aB:[.35,.55,1],aurora:.45,stars:1,moon:{on:1,x:-.28,y:.6}},
   card:{accent:['#d6ecdd','#7fb89a'],backing:'rgba(5,16,18,.64)',kicker:'Deep in the winter wood',headline:'Merry Christmas',title:['#f2fff6','#a8dcc2']},
   greeting:{msg:'Wishing you a quiet, starlit Christmas, with soft snow underfoot and a lantern to light the way home.'}};

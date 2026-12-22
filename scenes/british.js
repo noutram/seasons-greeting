@@ -1,4 +1,4 @@
-const THEME={id:'british',name:'Christmas Snowfall British High Street',title:'A British Christmas',
+const THEME={id:'british',name:'Christmas Snowfall British High Street',title:'A British Christmas',sound:'town',
   sky:{c0:[.32,.32,.44],c1:[.07,.09,.22],c2:[.012,.02,.07],aA:[.4,.9,.8],aB:[.5,.4,.95],aurora:.12,stars:1,moon:{on:1,x:-.4,y:.62}},
   card:{accent:['#ffe2a8','#d4a04a'],backing:'rgba(26,10,16,.62)',kicker:'Happy Christmas',headline:'Merry Christmas',title:['#fff0d6','#ffbf6e']},
   greeting:{msg:'Wishing you a proper British Christmas: crackers, carols, a good cup of tea and a snowy walk to the pub.'}};

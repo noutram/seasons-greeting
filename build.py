@@ -13,6 +13,7 @@ SITE='https://noutram.github.io/seasons-greeting/'
 root=os.path.dirname(os.path.abspath(__file__));P=lambda *a:os.path.join(root,*a);rd=lambda f:open(P(f),encoding='utf-8').read()
 ORDER=['penguins','santa','sprouts','hottub','cats','woodland','british','alpine','german','grumpy','comrade','zen','french','bangalore']
 release='--release' in sys.argv
+sound=True   # set to False for silent cards
 
 def friends():
     out=[]
@@ -47,10 +48,12 @@ preview=f'''<meta property="og:title" content="A little something for you">
 <meta property="og:image" content="{SITE}preview.jpg">
 <meta property="og:url" content="{SITE}">
 <meta name="twitter:card" content="summary_large_image">'''
+def recorded(name,folder):   # short recordings, carried inside the page: ten notes of a real grand piano, and five cats
+    return f'const {name}='+json.dumps({n[:-4]:base64.b64encode(open(P(folder,n),'rb').read()).decode() for n in sorted(os.listdir(P(folder)))})+';\n'
 wrap=lambda n:f'SCENES[{json.dumps(n)}]=(()=>{{\n{rd(f"scenes/{n}.js")}\nreturn {{...THEME,paintScene}};}})();\n'
 shell=rd('engine/shell.html').replace('TEST_BUILD','false' if release else 'true').replace('<!--PREVIEW-->',preview if release else '').replace('/*LETTERS*/{}',json.dumps(letters))
 out=(shell+rd('engine/p2.js')+rd('engine/p3h.js')+rd('engine/actors.js')+'\nconst SCENES={};\n'+''.join(map(wrap,ORDER))
-  +rd('engine/p4.js')+rd('engine/p5a.js')+rd('engine/p5b.js')+'</script>\n</body>\n</html>\n')
+  +rd('engine/p4.js')+rd('engine/p5a.js')+(recorded('PIANO','engine/piano')+recorded('CATS','engine/cats')+rd('engine/tunes.js')+rd('engine/sound.js') if sound else '\nconst SND=null;\n')+rd('engine/p5b.js')+'</script>\n</body>\n</html>\n')
 d='docs' if release else 'dist';os.makedirs(P(d),exist_ok=True)
 open(P(d,'index.html'),'w',encoding='utf-8').write(out)
 print(f'{d}/index.html, {len(out)//1024} KB'+(f', {len(links)} personal links in links.txt' if release else ''))

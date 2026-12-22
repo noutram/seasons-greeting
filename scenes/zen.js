@@ -1,4 +1,4 @@
-const THEME={id:'zen',name:'Snowman at peace',title:'Let It Go, Let It Snow',wind:.45,
+const THEME={id:'zen',name:'Snowman at peace',title:'Let It Go, Let It Snow',sound:'bowls',wind:.45,
   sky:{c0:[.72,.46,.42],c1:[.24,.2,.4],c2:[.05,.06,.17],aA:[.4,.9,.8],aB:[.5,.4,.95],aurora:0,stars:.6,moon:{on:1,x:0,y:.44}},
   card:{accent:['#ffd9b0','#d08a5a'],solid:'#2a2038',headline:'Be Here Snow'},
   greeting:{msg:'May you be well. May you be peaceful. May you want for nothing, and may nobody buy it for you anyway.'}};
@@ -39,14 +39,14 @@ function paintScene(W,H,S,wide){
   lamp(-.235,.165,.15);lamp(.245,.16,.15);if(hw>.5){lamp(-.5,.2,.19);lamp(.5,.2,.19);}
   // the company
   pool(f,0,.2,.2,'255,200,150',.16);oval(f,0,.268,.1,.012,'rgba(90,70,120,.28)');
-  actors.push({x:0,y:.238,s:.27,box:[-.52,-1.03,.52,.07],draw:monk,float:.012,rate:.9,jump:.045,say:['I am melting. This is fine.','Be like snow. Arrive quietly, cover everything, leave.','Attachment is the root of all wrapping paper.','I let go of my carrot once. It was still there.','You already have everything. Check behind the sofa.']});
-  actors.push({x:-.19,y:.264,s:.15,box:[-.5,-1.35,.5,.12],hit:[-.35,-1,.35,.1],jump:.02,sway:.02,rate:.9,ph:1,say:['Ommm. Is it lunch?','I have been mindful for nearly four minutes.','My mind is empty. It was no trouble.'],draw:c=>{oval(c,0,.03,.4,.08,'#b04a5a');oval(c,0,.0,.36,.06,'#d0687a');penguin(c,{l:-.75,r:.75,zen:1});}});
-  actors.push({x:.19,y:.266,s:.16,box:[-.45,-.85,.45,.08],hit:[-.38,-.7,.38,.05],jump:.02,say:['It\'s empty. You\'re welcome.','Nothing. It\'s what you always wanted.','No batteries required.'],draw:c=>{   // the perfect present
+  actors.push({x:0,y:.238,s:.27,box:[-.52,-1.03,.52,.07],draw:monk,snd:'bowl',float:.012,rate:.9,jump:.045,say:['I am melting. This is fine.','Be like snow. Arrive quietly, cover everything, leave.','Attachment is the root of all wrapping paper.','I let go of my carrot once. It was still there.','You already have everything. Check behind the sofa.']});
+  actors.push({x:-.19,y:.264,s:.15,box:[-.5,-1.35,.5,.12],hit:[-.35,-1,.35,.1],jump:.02,sway:.02,rate:.9,ph:1,snd:'bowl',say:['Ommm. Is it lunch?','I have been mindful for nearly four minutes.','My mind is empty. It was no trouble.'],draw:c=>{oval(c,0,.03,.4,.08,'#b04a5a');oval(c,0,.0,.36,.06,'#d0687a');penguin(c,{l:-.75,r:.75,zen:1});}});
+  actors.push({x:.19,y:.266,s:.16,box:[-.45,-.85,.45,.08],hit:[-.38,-.7,.38,.05],jump:.02,snd:'bowl',say:['It\'s empty. You\'re welcome.','Nothing. It\'s what you always wanted.','No batteries required.'],draw:c=>{   // the perfect present
     box(c,-.27,-.4,.54,.4,.02,lg(c,-.27,0,.27,0,[[0,'#e8873a'],[1,'#a8501e']]));c.fillStyle='#4a2010';poly(c,[[-.27,-.4],[.27,-.4],[.2,-.5],[-.2,-.5]]);c.fill();c.fillStyle='#ffe2a0';c.fillRect(-.045,-.4,.09,.4);
     c.save();c.translate(.36,-.03);c.rotate(1.2);box(c,-.3,-.05,.34,.07,.02,'#c8682a');c.restore();sign(c,0,-.13,.5,.17,['NOTHING'],{post:0,bg:'#fff8ec',edge:'#d0a060'});[[-.1,-.62],[.03,-.72],[.13,-.6]].forEach(p=>oval(c,p[0],p[1],.014,.014,'#ffe9b8'));}});
-  actors.push({x:.06,y:.268,s:.1,box:[-.62,-.6,.62,.1],jump:.015,squash:.015,rate:.8,say:['Has never tried. Already enlightened.','Zzz. (This is the whole teaching.)'],draw:c=>{   // a cat, curled up
+  actors.push({x:.06,y:.268,s:.1,box:[-.62,-.6,.62,.1],jump:.015,squash:.015,rate:.8,snd:'bowl',say:['Has never tried. Already enlightened.','Zzz. (This is the whole teaching.)'],draw:c=>{   // a cat, curled up
     oval(c,0,-.2,.48,.22,'#5a5468');c.strokeStyle='#474254';c.lineWidth=.12;c.beginPath();c.moveTo(.42,-.12);c.quadraticCurveTo(.1,.08,-.3,-.02);c.stroke();oval(c,-.32,-.2,.2,.16,'#6a6478');c.fillStyle='#6a6478';poly(c,[[-.48,-.28],[-.47,-.46],[-.34,-.34]]);c.fill();poly(c,[[-.3,-.34],[-.18,-.46],[-.16,-.27]]);c.fill();shutEyes(c,-.32,-.19,.075,.035);oval(c,-.32,-.14,.02,.014,'#e8a0a8');}});
-  if(hw>.5)actors.push({x:-.4,y:.262,s:.2,box:[-.5,-1.32,.5,.06],draw:c=>reindeer(c,{}),sway:.01,rate:.8,say:['My nose is a light unto myself.']});
+  if(hw>.5)actors.push({x:-.4,y:.262,s:.2,box:[-.5,-1.32,.5,.06],draw:c=>reindeer(c,{}),sway:.01,rate:.8,snd:'bowl',say:['My nose is a light unto myself.']});
   bank(f,hw,R,.3,'#f6eaf2','#b8a0c8');
   if(hw>.4){const sp=Math.max(.4,Math.min(1,hw/.85));pineBig(f,-hw+.045,.31,.7*sp+.1,'#1c1e42','#24264e','rgba(248,232,240,.8)');pineBig(f,hw-.02,.31,.8*sp+.1,'#1c1e42','#24264e','rgba(248,232,240,.8)');}
   return {back,front,lights,actors};

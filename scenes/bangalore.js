@@ -1,4 +1,4 @@
-const THEME={id:'bangalore',name:'A garden in Bengaluru',title:'With Gratitude',falls:'petals',wind:.6,
+const THEME={id:'bangalore',name:'A garden in Bengaluru',title:'With Gratitude',sound:'garden',falls:'petals',wind:.6,
   ui:{shut:'Back to the garden',hint:'Swipe to stir the blossom. Tap a lantern.'},
   sky:{c0:[.98,.62,.42],c1:[.55,.3,.5],c2:[.12,.1,.3],aA:[.4,.9,.8],aB:[.5,.4,.95],aurora:0,stars:.7,moon:{on:1,x:-.5,y:.6}},
   card:{accent:['#ffd98a','#d8952e'],solid:'#4a1638',headline:'Thank You'},
@@ -33,17 +33,17 @@ function paintScene(W,H,S,wide){
   // branch overhead, with star lanterns
   line(b,.012,'#4a3038',-hw-.02,-.5,-.12,-.47,.08,-.485,hw+.02,-.45);
   for(let k=0;k<70;k++){const x=(R()*2-1)*(hw+.02);oval(b,x,-.48+(R()-.5)*.055,.009+R()*.009,.007+R()*.007,['#d8609a','#ec86b4','#f7a9cb','#5f8a4a'][R()*4|0]);}
-  const L=(x,y,s,col,g,say,ph)=>{actors.push({x,y,s,box:[-.55,-.02,.55,1.45],hit:[-.45,.25,.45,1.25],sway:.05,rate:1.1,ph,jump:0,kick:.12,draw:c=>starLantern(c,col),say});lights.push({x,y:y+.78*s,kind:2,size:s*1.7,col:g,ph,rate:.7});};
+  const L=(x,y,s,col,g,say,ph)=>{actors.push({x,y,s,box:[-.55,-.02,.55,1.45],hit:[-.45,.25,.45,1.25],sway:.05,rate:1.1,ph,jump:0,kick:.12,draw:c=>starLantern(c,col),snd:'pat',say});lights.push({x,y:y+.78*s,kind:2,size:s*1.7,col:g,ph,rate:.7});};
   L(-.185,-.475,.165,['#ffb03a','#e8842a'],[.45,.26,.08],['Thank you for your hard work this year.','Thank you for your care with every detail.'],0);
   L(.0,-.48,.215,['#f05a7a','#c8345c'],[.48,.17,.18],['Thank you, most sincerely.','It is a privilege to work with you.'],1.4);
   L(.19,-.465,.16,['#5ac0b0','#2f8f8a'],[.12,.36,.32],['Thank you for your patience and your kindness.','Thank you for making the distance feel small.'],2.6);
   if(hw>.5){L(-.45,-.48,.18,['#f05a7a','#c8345c'],[.4,.14,.15],['Wishing your families good health.'],.7);L(.45,-.45,.18,['#ffb03a','#e8842a'],[.4,.24,.08],['Wishing you a restful holiday.'],2);}
   // two parakeets on a garden bench rail, and a filter coffee
   line(f,.009,'#6a4234',-.285,.2,-.17,.2);line(f,.008,'#6a4234',-.272,.2,-.272,.262);line(f,.008,'#6a4234',-.183,.2,-.183,.262);
-  actors.push({x:-.25,y:.2,s:.105,box:[-.4,-.95,.4,.46],draw:c=>parakeet(c),sway:.03,rate:1.3,jump:.03,say:['Wishing you and your family a peaceful holiday.','We hope you have time to rest.']});
-  actors.push({x:-.203,y:.2,s:.1,box:[-.4,-.95,.4,.46],draw:c=>parakeet(c,1),sway:.03,rate:1.5,ph:2,jump:.03,say:['Wishing you a happy new year.']});
+  actors.push({x:-.25,y:.2,s:.105,box:[-.4,-.95,.4,.46],draw:c=>parakeet(c),sway:.03,rate:1.3,jump:.03,snd:'chirp',say:['Wishing you and your family a peaceful holiday.','We hope you have time to rest.']});
+  actors.push({x:-.203,y:.2,s:.1,box:[-.4,-.95,.4,.46],draw:c=>parakeet(c,1),sway:.03,rate:1.5,ph:2,jump:.03,snd:'chirp',say:['Wishing you a happy new year.']});
   box(f,.183,.238,.1,.009,.003,'#8a5a3e');line(f,.007,'#6a4234',.195,.245,.195,.272);line(f,.007,'#6a4234',.271,.245,.271,.272);lights.push({x:.233,y:.17,smoke:true,scale:.8});
-  actors.push({x:.233,y:.24,s:.085,box:[-.5,-.9,.5,.05],jump:.02,say:['A filter coffee for you. You have earned it.','Please take a well-deserved break.'],draw:c=>{const m=(x0,x1)=>lg(c,x0,0,x1,0,[[0,'#b07a34'],[.3,'#ffe6a4'],[.6,'#d8a04a'],[1,'#8a5a24']]);c.fillStyle=m(-.42,.42);poly(c,[[-.4,-.3],[.4,-.3],[.32,0],[-.32,0]]);c.fill();oval(c,0,-.3,.4,.06,'#8a5a24');c.fillStyle=m(-.24,.24);poly(c,[[-.24,-.78],[.24,-.78],[.18,-.24],[-.18,-.24]]);c.fill();oval(c,0,-.78,.25,.05,'#ffe6a4');oval(c,0,-.775,.21,.038,'#c89468');box(c,-.255,-.8,.51,.03,.015,'#f0c874');}});
+  actors.push({x:.233,y:.24,s:.085,box:[-.5,-.9,.5,.05],jump:.02,snd:'pour',say:['A filter coffee for you. You have earned it.','Please take a well-deserved break.'],draw:c=>{const m=(x0,x1)=>lg(c,x0,0,x1,0,[[0,'#b07a34'],[.3,'#ffe6a4'],[.6,'#d8a04a'],[1,'#8a5a24']]);c.fillStyle=m(-.42,.42);poly(c,[[-.4,-.3],[.4,-.3],[.32,0],[-.32,0]]);c.fill();oval(c,0,-.3,.4,.06,'#8a5a24');c.fillStyle=m(-.24,.24);poly(c,[[-.24,-.78],[.24,-.78],[.18,-.24],[-.18,-.24]]);c.fill();oval(c,0,-.78,.25,.05,'#ffe6a4');oval(c,0,-.775,.21,.038,'#c89468');box(c,-.255,-.8,.51,.03,.015,'#f0c874');}});
   f.fillStyle=lg(f,0,.29,0,.4,[[0,'rgba(54,84,47,0)'],[1,'rgba(30,50,30,.75)']]);f.fillRect(-hw-.1,.29,2*hw+.2,.4);
   return {back,front,lights,actors};
 }

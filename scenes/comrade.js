@@ -1,4 +1,4 @@
-const THEME={id:'comrade',name:'Comrade Claus',title:'Comrade Claus',
+const THEME={id:'comrade',name:'Comrade Claus',title:'Comrade Claus',sound:'union',
   sky:{c0:[.55,.16,.18],c1:[.2,.05,.13],c2:[.05,.015,.06],aA:[1,.4,.3],aB:[.9,.2,.3],aurora:0,stars:.8,moon:{on:0,x:.4,y:.6}},
   card:{accent:['#ffd84a','#d8902a'],solid:'#5a0e18',headline:'Merry Crisis'},
   greeting:{msg:'Season\u2019s greetings from the workers\u2019 collective of the North Pole. You already have enough stuff. Have a lie down instead.'}};
@@ -32,14 +32,14 @@ function paintScene(W,H,S,wide){
   pane(-.15,.02,.11,.1);pane(.15,.02,.11,.1);
   box(b,-.05,.03,.1,.12,.004,'#241a2c');box(b,-.045,.035,.042,.115,.002,'#c89a5a');box(b,.003,.035,.042,.115,.002,'#c89a5a');b.save();b.translate(0,.1);b.rotate(-.12);b.scale(.1,.1);sign(b,0,0,1.0,.36,['ON STRIKE'],{post:0});b.restore();
   // fat cat on the roof, clinging to the bonus
-  actors.push({x:.12,y:sy-.13,s:.18,box:[-.6,-1.42,.5,.05],draw:fatCat,sway:.03,rate:1.6,jump:.02,back:true,say:['But who will think of the shareholders?','I earned this by standing near it.','Trickle down? I\'ll have you know I\'m house trained.','You can\'t eat me, I\'m mostly cream.']});
+  actors.push({x:.12,y:sy-.13,s:.18,box:[-.6,-1.42,.5,.05],draw:fatCat,snd:'meow',sway:.03,rate:1.6,jump:.02,back:true,say:['But who will think of the shareholders?','I earned this by standing near it.','Trickle down? I\'ll have you know I\'m house trained.','You can\'t eat me, I\'m mostly cream.']});
   // the collective
   const placard=(c,x,top,w,h,lines,o)=>{line(c,.035,'#7a5230',.3,-.3,.3,top-.02);sign(c,x,top,w,h,lines,{post:0,...o});};
-  actors.push({x:-.195,y:.266,s:.175,box:[-.6,-1.85,.62,.04],hit:[-.35,-1.2,.35,0],draw:c=>{placard(c,.2,-1.26,.86,.44,['SLEIGH','THE RICH'],red);reindeer(c,{look:1});},sway:.035,rate:2.6,say:['Unpaid overtime since 1823.','One night a year? Try the training schedule.','He\'s got a union rep now. It\'s me.']});
-  actors.push({x:.185,y:.262,s:.17,box:[-.55,-1.85,.62,.04],hit:[-.3,-1.15,.3,0],draw:c=>{placard(c,.05,-1.2,1.08,.6,['SEIZE THE MEANS','OF PRESENT','PRODUCTION'],{});elf(c,{look:-1});},sway:.045,rate:3,ph:1,say:['Toys for all! Batteries for all!','We make the toys. We take the biscuits.','I have never once been paid. I checked.']});
-  actors.push({x:-.005,y:.275,s:.235,box:[-.5,-1.1,.52,.05],draw:claus,sway:.03,bob:.006,rate:2.6,ph:2,say:['I\'ve been giving it all away for free for years.','From each according to their chimney.','Workers of the world, put your feet up!','The naughty list is just billionaires now.']});
+  actors.push({x:-.195,y:.266,s:.175,box:[-.6,-1.85,.62,.04],hit:[-.35,-1.2,.35,0],draw:c=>{placard(c,.2,-1.26,.86,.44,['SLEIGH','THE RICH'],red);reindeer(c,{look:1});},sway:.035,rate:2.6,snd:'snort',say:['Unpaid overtime since 1823.','One night a year? Try the training schedule.','He\'s got a union rep now. It\'s me.']});
+  actors.push({x:.185,y:.262,s:.17,box:[-.55,-1.85,.62,.04],hit:[-.3,-1.15,.3,0],draw:c=>{placard(c,.05,-1.2,1.08,.6,['SEIZE THE MEANS','OF PRESENT','PRODUCTION'],{});elf(c,{look:-1});},sway:.045,rate:3,ph:1,snd:'squeak',say:['Toys for all! Batteries for all!','We make the toys. We take the biscuits.','I have never once been paid. I checked.']});
+  actors.push({x:-.005,y:.275,s:.235,box:[-.5,-1.1,.52,.05],draw:claus,snd:'hoho',sway:.03,bob:.006,rate:2.6,ph:2,say:['I\'ve been giving it all away for free for years.','From each according to their chimney.','Workers of the world, put your feet up!','The naughty list is just billionaires now.']});
   // banknotes drift down with the snow
-  for(let k=0;k<8;k++)actors.push({x:-.26+k*.075,y:0,s:.05,box:[-.55,-.3,.55,.3],fall:[-.95,.33,.06+.02*(k%3),k*.37],slide:.03,sway:.5,rate:1.1+.2*(k%3),ph:k*1.7,jump:0,kick:3,say:['Legally, this is just paper.','Finders keepers.'],
+  for(let k=0;k<8;k++)actors.push({x:-.26+k*.075,y:0,s:.05,box:[-.55,-.3,.55,.3],fall:[-.95,.33,.06+.02*(k%3),k*.37],slide:.03,sway:.5,rate:1.1+.2*(k%3),ph:k*1.7,jump:0,kick:3,snd:'rustle',say:['Legally, this is just paper.','Finders keepers.'],
     draw:c=>{box(c,-.5,-.25,1,.5,.04,'#9cc88a');c.strokeStyle='#3e6a3a';c.lineWidth=.035;c.strokeRect(-.44,-.19,.88,.38);oval(c,0,0,.14,.14,'#3e6a3a');sign(c,0,.12,.24,.24,['£'],{post:0,bg:'#3e6a3a',edge:'#3e6a3a',ink:'#d8f0c8'});}});
   bank(f,hw,R,.3,'#fbeef0','#d49aac');
   return {back,front,lights,actors};

@@ -1,4 +1,4 @@
-const THEME={id:'alpine',name:'Christmas Snowfall Alpine',title:'Alpine Christmas',
+const THEME={id:'alpine',name:'Christmas Snowfall Alpine',title:'Alpine Christmas',sound:'alps',
   sky:{c0:[.66,.38,.46],c1:[.2,.14,.36],c2:[.03,.04,.14],aA:[.4,.9,.8],aB:[.6,.4,.95],aurora:.12,stars:1,moon:{on:1,x:.45,y:.64}},
   card:{accent:['#ffd6c0','#d88a70'],backing:'rgba(28,12,26,.62)',kicker:'Hoch in den Alpen',headline:'Merry Christmas',title:['#fff0e6','#ffb8a0']},
   greeting:{msg:'Wishing you a sparkling Christmas high in the mountains: fresh powder, a roaring fire and Glühwein to warm the evening.'}};

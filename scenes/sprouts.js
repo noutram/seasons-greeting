@@ -1,4 +1,4 @@
-const THEME={id:'sprouts',name:'Sprouts on strike',title:'The Great Sprout Strike',
+const THEME={id:'sprouts',name:'Sprouts on strike',title:'The Great Sprout Strike',sound:'parade',
   sky:{c0:[.52,.36,.4],c1:[.14,.13,.3],c2:[.02,.03,.1],aA:[.4,.9,.8],aB:[.5,.4,.95],aurora:0,stars:1,moon:{on:1,x:.45,y:.6}},
   card:{accent:['#dcf0a0','#86b048'],solid:'#16261a',headline:'Merry Christmas'},
   greeting:{msg:'Wishing you a very merry Christmas. Please note that, owing to industrial action, there will be no sprouts. You are welcome.'}};
@@ -19,7 +19,7 @@ function paintScene(W,H,S,wide){
   const zx=0,zy=.262;box(f,zx-.03,zy-.05,.06,.05,.006,'#2a2630');for(let k=0;k<8;k++)oval(f,zx-.021+(k%4)*.014,zy-.038+(k>>2)*.018,.0042,.0042,'#ff9a30');line(f,.005,'#1c1a24',zx-.022,zy,zx-.028,zy+.014);line(f,.005,'#1c1a24',zx+.022,zy,zx+.028,zy+.014);pool(f,zx,zy,.16,'255,120,40',.22);
   [-.012,.01].forEach((k,i)=>lights.push({x:zx+k,y:zy-.09,front:true,kind:3,size:.095,col:[.85,.5,.1],ph:i*2,rate:1}));lights.push({x:zx,y:zy-.06,front:true,kind:2,size:.2,col:[.4,.17,.04],ph:2,rate:1},{x:zx,y:zy-.06,spark:true,scale:.7});
   // the picket line
-  const P=(x,y,s,o,lines,say,m)=>{const sx=.46;actors.push({x,y,s,box:[-.62,-1.75,1.02,.05],hit:[-.4,-.95,.45,0],say,rate:3.4,sway:.07,bob:.014,...m,draw:c=>{if(lines){line(c,.04,'#7a5230',sx,-.5,sx,-1.2);c.save();c.translate(sx-.05,-1.02);c.rotate(-.05);sign(c,0,0,1.02,.64,lines,{post:0});c.restore();}sprout(c,o);}});};
+  const P=(x,y,s,o,lines,say,m)=>{const sx=.46;actors.push({x,y,s,box:[-.62,-1.75,1.02,.05],hit:[-.4,-.95,.45,0],say,snd:'heckle',rate:3.4,sway:.07,bob:.014,...m,draw:c=>{if(lines){line(c,.04,'#7a5230',sx,-.5,sx,-1.2);c.save();c.translate(sx-.05,-1.02);c.rotate(-.05);sign(c,0,0,1.02,.64,lines,{post:0});c.restore();}sprout(c,o);}});};
   P(-.115,-.222,.115,{hat:['#d4453c','#ffffff'],look:1},['BOIL','NO MORE'],['What do we want? NOT GRAVY!','Forty minutes! They boil us for FORTY MINUTES!'],{ph:.5});
   P(.005,-.222,.115,{hat:['#3a78c8','#ffe08a'],look:-1},['LEAF US','ALONE'],['When do we want it? By about two o\'clock!','Solidarity with the parsnips.'],{ph:2});
   P(-.2,.268,.15,{santa:1,shout:1,look:1},['NOT JUST','FOR XMAS'],['You ignore us for eleven months. ELEVEN.','I was told there would be butter.'],{ph:1.2});

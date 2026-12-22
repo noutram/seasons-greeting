@@ -13,3 +13,30 @@ One animated page, fourteen winter scenes, a pop-up message.
 - Open one scene directly by name, for example `index.html#sprouts`.
 
 The engine and five of the scenes started in the `xmas` repo (`multi/`).
+
+## Sound and music
+Sound starts at the first tap. The button beside "Open your message" turns it off and on, and an iPhone on silent stays silent.
+For silent cards, set `sound=False` in `build.py` and rebuild.
+
+| Scene | Music |
+|---|---|
+| penguins | Original disco tune, written for this page |
+| santa | Bach, Jesu, Joy of Man's Desiring (BWV 147) |
+| sprouts | Bach, Gavotte from French Suite No. 5 (BWV 816) |
+| hottub | Bach, Air on the G String (BWV 1068) |
+| cats | Bach, Prelude in C major, Well-Tempered Clavier Book 1 (BWV 846) |
+| woodland | Bach, Siciliano (BWV 1031) |
+| british | Bach, Allemande from French Suite No. 5 (BWV 816) |
+| alpine | Bach, Sheep May Safely Graze (BWV 208) |
+| german | Bach, Wachet auf / Sleepers, Wake (BWV 645) |
+| grumpy | Bach, Prelude in C minor (BWV 999) |
+| comrade | Bach, Bourree in E minor (BWV 996) |
+| zen | No melody, only singing bowls |
+| french | Gustav Holst, In the Bleak Midwinter |
+| bangalore | Bach, Aria from the Goldberg Variations (BWV 988) |
+
+### Credits
+Piano: ten notes from the Salamander Grand Piano by Alexander Holm (CC BY 3.0), in `engine/piano/`.
+Pieces: J.S. Bach, from scores typeset by the Mutopia Project; French card: "In the Bleak Midwinter" by Gustav Holst (1906), setting from the Open Hymnal Project.
+Cats: five public domain (CC0) recordings by peridactyloptrix, Oneirophile and philsapphire on Freesound, by way of the ESC-50 collection, in `engine/cats/`.
+`tools/tunes.py` turned the scores into `engine/tunes.js`.

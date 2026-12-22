@@ -1,4 +1,4 @@
-const THEME={id:'grumpy',name:'Mild humbug',title:'Is It Over Yet?',
+const THEME={id:'grumpy',name:'Mild humbug',title:'Is It Over Yet?',sound:'grump',
   sky:{c0:[.3,.33,.42],c1:[.09,.11,.2],c2:[.02,.03,.08],aA:[.4,.9,.8],aB:[.5,.4,.95],aurora:0,stars:.7,moon:{on:1,x:.45,y:.6}},
   card:{accent:['#d8dde8','#8a94a8'],solid:'#1c212c',headline:'Mild Humbug'},
   greeting:{msg:'I know. Me too. It will be over soon, and then we can all go back to complaining about January.'}};
@@ -29,14 +29,14 @@ function paintScene(W,H,S,wide){
   box(b,gx+.025,.035,.06,.115,.004,'#2c3344');oval(b,gx+.075,.095,.004,.004,'#b8a070');
   b.fillStyle='#75809a';b.fillRect(gx+.05,gey-.15,.03,.07);box(b,gx+.045,gey-.157,.04,.012,.004,'#eef2fa');lights.push({x:gx+.065,y:gey-.16,smoke:true,scale:.9});
   // the cast
-  actors.push({x:-.075,y:.268,s:.215,box:[-.6,-1.1,.6,.05],draw:badger,sway:.012,rate:1.2,jump:.012,say:['Is it January yet?','I\'m not grumpy. This is my face.','I\'ll have one mince pie. ONE.','It gets earlier every year.','Fine. Merry whatever.']});
-  actors.push({x:.12,y:.272,s:.16,box:[-.5,-1.15,.5,.05],say:['It\'s a perfectly good tree.','That\'s your lot.'],sway:.02,rate:1.6,jump:.02,draw:c=>{   // one twig, one bauble
+  actors.push({x:-.075,y:.268,s:.215,box:[-.6,-1.1,.6,.05],draw:badger,snd:'grunt',sway:.012,rate:1.2,jump:.012,say:['Is it January yet?','I\'m not grumpy. This is my face.','I\'ll have one mince pie. ONE.','It gets earlier every year.','Fine. Merry whatever.']});
+  actors.push({x:.12,y:.272,s:.16,box:[-.5,-1.15,.5,.05],snd:'rustle',say:['It\'s a perfectly good tree.','That\'s your lot.'],sway:.02,rate:1.6,jump:.02,draw:c=>{   // one twig, one bauble
     c.fillStyle='#8a4a38';poly(c,[[-.14,-.2],[.14,-.2],[.1,0],[-.1,0]]);c.fill();line(c,.035,'#5a4030',0,-.18,.02,-.55,-.02,-.95);[[0,-.4,-.22,-.55],[.01,-.52,.26,-.7],[0,-.68,-.18,-.82],[0,-.8,.13,-.92]].forEach(l=>{line(c,.022,'#5a4030',...l);const dx=(l[2]-l[0])/4,dy=(l[3]-l[1])/4;for(let k=1;k<5;k++)line(c,.012,'#4a7050',l[0]+dx*k,l[1]+dy*k,l[0]+dx*k+(dx>0?.03:-.03),l[1]+dy*k+.06);});
     line(c,.008,'#c8ccd6',.26,-.7,.27,-.58);oval(c,.27,-.51,.075,.075,rg(c,.245,-.54,.12,[[0,'#ff9a9a'],[.4,'#c8202c'],[1,'#5a0a14']]));}});
-  actors.push({x:.225,y:.275,s:.19,box:[-.42,-1.2,.42,.05],say:['He asked for a quiet one. Of course he did.','I was built against my will.','Carrot\'s cold. Everything\'s cold.'],sway:.02,rate:1.1,ph:2,jump:.02,draw:c=>{   // even the snowman has had enough
+  actors.push({x:.225,y:.275,s:.19,box:[-.42,-1.2,.42,.05],snd:'sigh',say:['He asked for a quiet one. Of course he did.','I was built against my will.','Carrot\'s cold. Everything\'s cold.'],sway:.02,rate:1.1,ph:2,jump:.02,draw:c=>{   // even the snowman has had enough
     const g=(y,r)=>oval(c,0,y,r,r*.95,rg(c,-r*.35,y-r*.4,r*1.7,[[0,'#ffffff'],[.6,'#dce4f2'],[1,'#94a4c4']]));g(-.27,.29);g(-.64,.22);line(c,.03,'#5a3a22',-.18,-.7,-.34,-.52,-.12,-.55);line(c,.03,'#5a3a22',.18,-.7,.34,-.52,.12,-.55);g(-.95,.18);
     [-1,1].forEach(k=>{oval(c,k*.07,-.98,.024,.024,'#14161f');line(c,.02,'#14161f',k*.03,-1.02,k*.12,-1.05);});c.fillStyle='#e0862a';poly(c,[[.01,-.96],[-.19,-.9],[.01,-.89]]);c.fill();c.strokeStyle='#14161f';c.lineWidth=.02;c.beginPath();c.arc(.02,-.8,.06,3.7,5.7);c.stroke();box(c,-.2,-.82,.4,.07,.03,'#6a748c');box(c,.06,-.8,.08,.24,.02,'#6a748c');}});
-  actors.push({x:-.232,y:.262,s:.15,box:[-.55,-1.2,.55,.05],hit:[-.5,-1.15,.5,0],say:['And no jingling.','Read the sign.'],sway:.01,rate:1,jump:.015,draw:c=>{line(c,.05,'#6a5a48',0,0,0,-.6);sign(c,0,-.45,1.0,.66,['NO CAROLS','NO ELVES','NO "FUN"'],{post:0});}});
+  actors.push({x:-.232,y:.262,s:.15,box:[-.55,-1.2,.55,.05],hit:[-.5,-1.15,.5,0],snd:'knock',say:['And no jingling.','Read the sign.'],sway:.01,rate:1,jump:.015,draw:c=>{line(c,.05,'#6a5a48',0,0,0,-.6);sign(c,0,-.45,1.0,.66,['NO CAROLS','NO ELVES','NO "FUN"'],{post:0});}});
   bank(f,hw,R,.3,'#e2e8f4','#98a6c6');
   if(hw>.4){const sp=Math.max(.4,Math.min(1,hw/.85));pineBig(f,-hw+.045,.31,.7*sp+.1,'#10172a','#151d33','rgba(215,225,242,.75)');pineBig(f,hw-.02,.31,.8*sp+.1,'#10172a','#151d33','rgba(215,225,242,.75)');}
   return {back,front,lights,actors};

@@ -119,13 +119,13 @@ cv.addEventListener('pointerleave',()=>{mouse.on=0;});cv.addEventListener('point
 cv.addEventListener('pointerup',e=>{if(e.pointerType==='touch')mouse.on=0;const p=press;press=null;
   if(!p||performance.now()-p.t>600)return;const far=Math.hypot(e.clientX-p.x,e.clientY-p.y);
   if(far>60){blastAt=tAcc;UI.swiped();return;}if(far>12)return;
-  const h=hit(e.clientX,e.clientY);if(h){h.a.hop=tAcc;UI.bubble(h.a.say[h.a.said++%h.a.say.length],h.sx,h.sy);}else UI.open();});
+  const h=hit(e.clientX,e.clientY);if(h){h.a.hop=tAcc;if(SND)SND.hit(h.a.snd);UI.bubble(h.a.say[h.a.said++%h.a.say.length],h.sx,h.sy);}else UI.open();});
 
 /* ---------- start, scene change, rotation ---------- */
 function fit(){viewW=innerWidth;viewH=innerHeight;sizeTargets();paint();}
 let fitTimer=0;addEventListener('resize',()=>{ // ignore the small height changes made by a phone's address bar
   if(innerWidth===viewW&&Math.abs(innerHeight-viewH)<130&&coarse)return;clearTimeout(fitTimer);fitTimer=setTimeout(fit,150);});
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());
-UI.onScene=id=>{THEME=SCENES[id];ctl.wind=THEME.wind??1.6;const k={rain:1,petals:2}[THEME.falls]||0,changed=k!==KIND;KIND=k;if(changed&&N)initFlakes(LEVELS[level].n);if(viewW)paint();};
+UI.onScene=id=>{THEME=SCENES[id];ctl.wind=THEME.wind??1.6;const k={rain:1,petals:2}[THEME.falls]||0,changed=k!==KIND;KIND=k;if(changed&&N)initFlakes(LEVELS[level].n);if(viewW)paint();if(SND)SND.scene();};
 // wait for the friend's message to be unlocked, so no other scene ever flashes up first
-personal.then(()=>{UI.start(SCENES);fit();initFlakes(LEVELS[level].n);requestAnimationFrame(t=>{last=t/1000;frame(t);});});
+personal.then(()=>{if(SND)SND.init();UI.start(SCENES);fit();initFlakes(LEVELS[level].n);requestAnimationFrame(t=>{last=t/1000;frame(t);});});

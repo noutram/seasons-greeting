@@ -1,4 +1,4 @@
-const THEME={id:'penguins',name:'Penguin disco',title:'The Penguin Disco',
+const THEME={id:'penguins',name:'Penguin disco',title:'The Penguin Disco',sound:'disco',
   sky:{c0:[.42,.16,.5],c1:[.12,.07,.32],c2:[.02,.02,.1],aA:[.2,1,.8],aB:[1,.3,.8],aurora:.6,stars:1,moon:{on:0,x:.5,y:.62}},
   card:{accent:['#ffc2ea','#d85aa8'],solid:'#26123c',headline:'Merry Christmas'},
   greeting:{msg:'Wishing you a Christmas of terrible dancing, excellent snacks and absolutely no early nights.'}};
@@ -30,7 +30,7 @@ function paintScene(W,H,S,wide){
   for(let k=0;k<5;k++)lights.push({x:(k-2)*.11,y:.17+(k%2)*.05,kind:2,size:.24,col:[[.5,.12,.32],[.1,.35,.45],[.45,.35,.08]][k%3],ph:k*1.3,rate:1});
   // the DJ and decks, up on a snow block
   const bk=[-.62,-.6,.62,.6];
-  const dance=(x,y,s,o,say,m)=>actors.push({x,y,s,box:[-.5,-1.35,.5,.06],hit:[-.32,-1.02,.32,0],draw:c=>penguin(c,o),say,rate:6.2,...m});
+  const dance=(x,y,s,o,say,m)=>actors.push({x,y,s,box:[-.5,-1.35,.5,.06],hit:[-.32,-1.02,.32,0],draw:c=>penguin(c,o),say,rate:6.2,snd:'squawk',...m});
   dance(0,.105,.115,{phones:1,shades:1,l:.9,r:-.9},['This one goes out to all the krill.','Any requests? No.','Wicked. Wicked. Flipper flipper.'],{sway:.07,back:true});
   box(f,-.085,.06,.17,.062,.008,'#1c1836');box(f,-.085,.06,.17,.008,.003,'#ff62b8');[-.045,.045].forEach(k=>{oval(f,k,.09,.024,.02,'#0c0a1c');oval(f,k,.09,.008,.007,'#52d8ff');});
   [-.135,.135].forEach(x=>{box(f,x-.034,.03,.068,.1,.008,'#15122c');oval(f,x,.092,.024,.024,'#3a3464');oval(f,x,.092,.011,.011,'#0c0a1c');oval(f,x,.05,.012,.012,'#3a3464');});

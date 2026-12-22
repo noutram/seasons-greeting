@@ -1,4 +1,4 @@
-const THEME={id:'german',name:'Christmas Snowfall Weihnachtsmarkt',title:'Weihnachtsmarkt',
+const THEME={id:'german',name:'Christmas Snowfall Weihnachtsmarkt',title:'Weihnachtsmarkt',sound:'market',
   sky:{c0:[.24,.26,.44],c1:[.06,.08,.22],c2:[.012,.02,.075],aA:[.4,.9,.8],aB:[.6,.4,.95],aurora:.1,stars:1,moon:{on:1,x:.5,y:.62}},
   card:{accent:['#ffe0a0','#c8903a'],backing:'rgba(34,12,10,.64)',kicker:'Weihnachtsmarkt',headline:'Frohe Weihnachten',title:['#fff3d0','#ffc060']},
   greeting:{msg:'Fröhliche Weihnachten und ein glückliches neues Jahr! Mit Glühwein, Lebkuchen und Kerzenschein.'}};
