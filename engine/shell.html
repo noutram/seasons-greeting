@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season's greetings</title>
+<meta name="claude:search" content="An animated winter greeting page with falling snow, rain or blossom and fourteen illustrated scenes, some cosy and some silly. Swipe to stir the snow, tap a character to make it hop and talk, and tap elsewhere to open a pop-up Christmas message.">
+<meta name="theme-color" content="#050a1c">
+<meta name="robots" content="noindex">
+<!--PREVIEW-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#050a1c;--ink:#f2f6ff;--a:#f6d98a;--b:#c8963a;--back:#12172e;
+  --display:'Pinyon Script','Snell Roundhand',cursive;--body:'Jost','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(#050a1c,#26305c 70%,#cfdcf5 70%) fixed;color:var(--ink);font:16px/1.5 var(--body);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1{position:fixed;top:16px;left:0;right:0;margin:0;padding:0 16px;text-align:center;font:400 clamp(34px,9vw,58px)/1.05 var(--display);color:#fff;text-shadow:0 0 18px rgba(255,207,107,.55),0 2px 4px rgba(0,0,0,.6);pointer-events:none}
+#hint{position:fixed;left:0;right:0;top:calc(20px + clamp(36px,9.5vw,61px));padding:0 24px;margin:0;text-align:center;font-size:15px;color:#dbe6ff;text-shadow:0 1px 4px #000;pointer-events:none;transition:opacity .8s}
+#hint.gone{opacity:0}
+#bar{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;padding:0 12px}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bar button{height:48px;border-radius:24px;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+#prev,#next{width:48px;background:#1a2246;display:grid;place-items:center}
+#open{padding:0 20px;background:linear-gradient(var(--a),var(--b));color:#22150a;font-weight:500;display:flex;align-items:center;gap:9px;white-space:nowrap}
+#open svg{flex:none}
+@keyframes nudge{0%,86%,100%{transform:none}89%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
+#open{animation:nudge 6s 3s infinite}
+#bubble{position:fixed;left:0;top:0;max-width:230px;padding:8px 14px;border-radius:16px;background:#fff;color:#1a1c30;font-weight:500;line-height:1.3;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .15s}
+#bubble.on{opacity:1}
+#bubble::after{content:'';position:absolute;left:var(--tail,50%);bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(3,6,20,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#veil.on{opacity:1;visibility:visible;transition:opacity .25s}
+#card{position:relative;width:min(440px,100%);max-height:min(640px,86vh);overflow:auto;padding:34px 28px 26px;text-align:center;border-radius:20px;background:var(--back);border:2px solid var(--a);box-shadow:inset 0 0 0 6px var(--back),inset 0 0 0 7px var(--b),0 18px 50px rgba(0,0,0,.6);transform:translateY(40px) scale(.9) rotate(-3deg);transition:transform .45s cubic-bezier(.2,1.5,.4,1);-webkit-user-select:text;user-select:text}
+#veil.on #card{transform:none}
+#card p{margin:0}
+#to{font-size:19px}
+#card h2{margin:6px 0 14px;font:400 clamp(44px,13vw,62px)/1 var(--display);color:var(--a);text-wrap:balance}
+#msg{font-size:18px;line-height:1.55;white-space:pre-line;overflow-wrap:break-word}
+#from{margin-top:16px!important;font:400 32px/1.2 var(--display);color:var(--a)}
+#shut{margin-top:20px;height:46px;padding:0 24px;border-radius:23px;background:var(--a);color:#22150a;font-weight:500}
+#stats{position:fixed;right:8px;top:4px;font-size:13px;color:#cfe0ff;text-shadow:0 1px 2px #000;pointer-events:none;font-variant-numeric:tabular-nums}
+#pick{position:fixed;left:8px;top:6px;height:34px;padding:0 8px;border:1px solid #8fa4d8;border-radius:8px;background:#1a2246;color:#fff;font:16px var(--body)}
+body.test h1{top:46px}body.test #hint{top:calc(50px + clamp(36px,9.5vw,61px))}
+@media(prefers-reduced-motion:reduce){#open{animation:none}#card{transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Animated winter scene with falling snow"></canvas>
+<h1 id="title"></h1>
+<p id="hint">Swipe to stir the snow. Tap things.</p>
+<div id="stats"></div>
+<div id="bubble" role="status"></div>
+<div id="bar">
+  <button id="prev" type="button" aria-label="Previous scene"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+  <button id="open" type="button"><svg width="22" height="17" viewBox="0 0 22 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="1" y="1" width="20" height="15" rx="2"/><path d="m2 2.5 9 7 9-7"/></svg><span id="openText">Open your message</span></button>
+  <button id="next" type="button" aria-label="Next scene"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6"/></svg></button>
+</div>
+<div id="veil"><div id="card" role="dialog" aria-modal="true" aria-labelledby="head">
+  <p id="to"></p><h2 id="head"></h2><p id="msg"></p><p id="from"></p><button id="shut" type="button">Back to the snow</button>
+</div></div>
+<script>
+/* The greeting lives in plain HTML, so it still opens on a phone that cannot run the snow. */
+const GREETING={to:'',msg:'',from:'',scene:'',headline:''};   // filled from the friend's link; empty means show the scene's own sample message
+/* Each friend's message is stored here encrypted (AES-GCM). The key is only in their link, after the #, and browsers never send that part to the server. */
+const LETTERS=/*LETTERS*/{};
+const personal=(async()=>{const m=/^#([a-z0-9]{6})\.([\w-]{22})$/.exec(location.hash);if(!m||!LETTERS[m[1]])return false;
+  try{const un=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),raw=un(LETTERS[m[1]]);
+    const key=await crypto.subtle.importKey('raw',un(m[2]),'AES-GCM',false,['decrypt']);
+    const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+    Object.assign(GREETING,JSON.parse(new TextDecoder().decode(out)));return true;}catch(e){return false;}})().then(ok=>{
+  if(!ok&&!TEST_BUILD&&location.hash.length>1)Object.assign(GREETING,{headline:'Oh, snowballs',msg:'Part of this link seems to have gone missing in the snow. Please ask whoever sent it to send it again.'});return ok;});
+const UI=(()=>{const $=i=>document.getElementById(i);let ids=[],scenes={},cur='',tm=0;
+  const show=id=>{cur=id;if($('pick'))$('pick').value=id;const T=scenes[id],r=document.documentElement.style;$('title').textContent=T.title;$('bubble').classList.remove('on');
+    r.setProperty('--a',T.card.accent[0]);r.setProperty('--b',T.card.accent[1]);r.setProperty('--back',T.card.solid||'#141830');
+    const u=T.ui||{};document.documentElement.lang=u.lang||'en';$('openText').textContent=u.open||'Open your message';$('shut').textContent=u.shut||'Back to the snow';hint();api.onScene(id);};
+  const hint=()=>{const u=(scenes[cur]||{}).ui||{};if($('hint'))$('hint').textContent=(GREETING.to?(u.for||'For')+' '+GREETING.to+'. ':'')+(u.hint||(/actors/.test((scenes[cur]||{}).paintScene)?'Swipe to stir the snow. Tap things.':'Swipe to stir the snow.'));};
+  const fill=()=>{const T=scenes[cur]||{card:{headline:'Merry Christmas'},greeting:{msg:'Wishing you a very merry Christmas.'}};
+    $('to').textContent=GREETING.salutation??(GREETING.to?((T.ui||{}).dear||'Dear')+' '+GREETING.to+',':'');$('head').textContent=GREETING.headline||T.card.headline;$('msg').textContent=GREETING.msg||T.greeting.msg;$('from').textContent=GREETING.from;};
+  const step=d=>{if(!TEST_BUILD)return;show(ids[(ids.indexOf(cur)+d+ids.length)%ids.length]);if(!GREETING.msg)try{history.replaceState(null,'','#'+cur);}catch(e){}};
+  const shut=()=>{$('veil').classList.remove('on');$('open').focus({preventScroll:true});};
+  const api={onScene(){},
+    start(s){scenes=s;ids=Object.keys(s);const h=location.hash.slice(1);if(!TEST_BUILD){$('prev').remove();$('next').remove();}
+      else{ // test page only: a menu of every scene, by the name used in friends.txt
+        const m=document.createElement('select');m.id='pick';m.setAttribute('aria-label','Choose a scene');ids.forEach(i=>m.add(new Option(i,i)));m.onchange=()=>{show(m.value);try{history.replaceState(null,'','#'+m.value);}catch(e){}};document.body.append(m);document.body.classList.add('test');}
+      show(TEST_BUILD&&s[h]?h:s[GREETING.scene]?GREETING.scene:ids[0]);},
+    greet(){hint();if(scenes[GREETING.scene]&&cur!==GREETING.scene)show(GREETING.scene);},
+    open(){fill();$('veil').classList.add('on');$('hint').classList.add('gone');$('shut').focus({preventScroll:true});},
+    swiped(){$('hint').classList.add('gone');},
+    bubble(text,x,y){const b=$('bubble');$('hint').classList.add('gone');b.textContent=text;const w=b.offsetWidth,h=b.offsetHeight,l=Math.max(8,Math.min(innerWidth-w-8,x-w/2)),t=Math.max(8,y-h-14);
+      b.style.transform=`translate(${l}px,${t}px)`;b.style.setProperty('--tail',Math.max(18,Math.min(w-18,x-l))+'px');b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('on'),2800);},
+    stats(fps,n,level,w,h){if(TEST_BUILD)$('stats').textContent=`${Math.round(fps)} fps, level ${level}, ${n/1000|0}k flakes`;},
+    noGL(){$('gl').remove();$('title').textContent='Merry Christmas';$('prev').remove();$('next').remove();$('hint').remove();}};
+  $('open').onclick=api.open;$('shut').onclick=shut;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+  $('veil').onclick=e=>{if(e.target===$('veil'))shut();};
+  addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(!$('veil').classList.contains('on')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);}});
+  return api;})();
+personal.then(ok=>{if(ok)UI.greet();});
+addEventListener('hashchange',()=>{if(/\./.test(location.hash))location.reload();});   // a second link pasted into the same tab
+</script>
+<script>
