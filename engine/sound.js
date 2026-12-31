@@ -115,6 +115,7 @@ const SND=(()=>{
     auld:piece('auld',.95,wind(.03)),syne:piece('syne',1,null,(o,t,d)=>{for(let k=0;k<Math.round(d*14);k++)hiss(o,t+Math.random()*d,'bandpass',3500+Math.random()*2500,1.2,.012+Math.random()*.022,.002,.03);}),
     skye:piece('skye',.95,wind(.035),(o,t,d)=>{for(let k=0;k<3;k++)if(Math.random()<.6)hiss(o,t+Math.random()*d,'bandpass',900+Math.random()*1500,1.5,.02+Math.random()*.03,.002,.04);}),   // a crackling fire
     sakura:piece('sakura',1,wind(.025)),jasmine:piece('jasmine',.98,null),
+    lanka:piece('lanka',1,wind(.02)),
     glow:piece('glow',1,wind(.03)),
     /* zen: nothing but bowls, struck slowly and left to ring */
     bowls:{gain:.6,play(o,t,i){const [f,v,wait]=[[186,.42,9],[279,.26,7.5],[186,.34,10],[221,.36,9],[331,.2,6.5],[166,.42,11]][i%6];bowl(o,t+.05,f,v,13);return wait+Math.random()*1.5;}}};

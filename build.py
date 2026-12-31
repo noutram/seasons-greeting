@@ -15,7 +15,7 @@ NY='--newyear' in sys.argv
 home='newyear/' if NY else ''   # where this edition keeps its private files, and its pages inside docs/ and dist/
 SITE='https://noutram.github.io/seasons-greeting/'+home
 root=os.path.dirname(os.path.abspath(__file__));P=lambda *a:os.path.join(root,*a);rd=lambda f:open(P(f),encoding='utf-8').read()
-ORDER=['london','sparkler','hogmanay','lanterns','japan','china'] if NY else ['penguins','santa','sprouts','hottub','cats','woodland','british','alpine','german','grumpy','comrade','zen','french','bangalore']
+ORDER=['london','sparkler','hogmanay','lanterns','japan','china','srilanka'] if NY else ['penguins','santa','sprouts','hottub','cats','woodland','british','alpine','german','grumpy','comrade','zen','french','bangalore']
 release='--release' in sys.argv
 sound=True   # set to False for silent cards
 
