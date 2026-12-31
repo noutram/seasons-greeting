@@ -66,13 +66,13 @@ function drawEmitters(t){const uu=S*H;gl.bindVertexArray(vaoEmpty);
   run(P_SMOKE,smokes,40,1);ADD();run(P_SPARK,sparks,60,1.6);OVER();}
 function pose(a,t){ // where a character is right now, in design units
   const w=calm?0:1,q=t*(a.rate||3)+(a.ph||0),h=t-a.hop,hop=h<.6?Math.sin(h/.6*Math.PI):0;
-  return {x:a.x+w*(a.slide||0)*Math.sin(q*.5),y:(a.fall?a.fall[0]+((calm?0:t*a.fall[2])+a.fall[3])%(a.fall[1]-a.fall[0]):a.y)-w*(a.bob||0)*Math.abs(Math.sin(q))-w*(a.float||0)*(1+Math.sin(q))-hop*(a.jump??.05),r:(a.rot||0)+w*(a.sway||0)*Math.sin(q)+hop*(a.kick||0),
-    sy:1+w*(a.squash||0)*Math.sin(q*2)+hop*.08};}
+  return {x:(a.drive?a.drive[0]+((calm?0:t*a.drive[2])+a.drive[3])%(a.drive[1]-a.drive[0]):a.x)+w*(a.slide||0)*Math.sin(q*.5),y:(a.fall?a.fall[0]+((calm?0:t*a.fall[2])+a.fall[3])%(a.fall[1]-a.fall[0]):a.y)-w*(a.bob||0)*Math.abs(Math.sin(q))-w*(a.float||0)*(1+Math.sin(q))-hop*(a.jump??.05),r:(a.rot||0)+w*(a.sway||0)*Math.sin(q)+hop*(a.kick||0),
+    sy:(a.thin||1)*(1+w*(a.squash||0)*Math.sin(q*2)+hop*.08)};}
 function drawActors(isBack,t){const uu=S*H,hor=(1-HORIZON_NDC)/2*H;let on=false;
   actors.forEach(a=>{if(!!a.back!==isBack)return;if(!on){gl.useProgram(P_ACT.p);gl.bindVertexArray(vaoEmpty);on=true;}
     const u=P_ACT.u,p=pose(a,t),c=Math.cos(p.r),s=Math.sin(p.r),kx=2*uu*a.s/W,ky=-2*uu*a.s/H;
     bindTex(0,a.tex,u.u_tex);gl.uniform4f(u.u_box,a.box[0],a.box[3],a.box[2],a.box[1]);gl.uniform2f(u.u_p,2*p.x*uu/W,1-(hor+p.y*uu)/H*2);
-    gl.uniform2f(u.u_x,c*kx,s*ky);gl.uniform2f(u.u_y,-s*kx*p.sy,c*ky*p.sy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);});}
+    const fl=a.flip?-1:1;gl.uniform2f(u.u_x,fl*c*kx,fl*s*ky);gl.uniform2f(u.u_y,-s*kx*p.sy,c*ky*p.sy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);});}
 function layer(tex){gl.useProgram(P_TEX.p);bindTex(0,tex,P_TEX.u.u_tex);quad(P_TEX,FULL);}
 function drawSky(t){
   gl.bindFramebuffer(gl.FRAMEBUFFER,skyFB);gl.viewport(0,0,skyW,skyH);gl.disable(gl.BLEND);
@@ -84,8 +84,9 @@ function render(t){
   if(!coarse||frameNo%3===1||frameNo<3)drawSky(t);
   gl.bindFramebuffer(gl.FRAMEBUFFER,sceneFB);gl.viewport(0,0,W,H);gl.disable(gl.BLEND);layer(skyTex);
   gl.enable(gl.BLEND);OVER();
-  drawSnow(nMid,N-nMid,t);layer(texBack);drawSprites(sprB,t);drawEmitters(t);
-  drawSnow(nNear,nMid-nNear,t);drawActors(true,t);layer(texFront);drawSprites(sprF,t);drawActors(false,t);
+  const fx=scene.fx;   // fireworks and the sparkler, see fx.js
+  drawSnow(nMid,N-nMid,t);if(fx&&fx.behind)FX.draw(t,null,fx.split?'behind':'');layer(texBack);if(fx&&fx.water)FX.draw(t,fx.water,fx.split?'behind':'');if(fx&&fx.mid)FX.draw(t);drawSprites(sprB,t);drawEmitters(t);
+  drawSnow(nNear,nMid-nNear,t);drawActors(true,t);layer(texFront);drawSprites(sprF,t);drawActors(false,t);if(fx&&fx.front)FX.draw(t,null,fx.split?'front':'');
   drawSnow(0,nNear,t);gl.disable(gl.BLEND);
   gl.useProgram(P_BLUR.p);gl.viewport(0,0,bw,bh);
   const blur=(src,dst,dx,dy,thr)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst);bindTex(0,src,P_BLUR.u.u_tex);gl.uniform2f(P_BLUR.u.u_dir,dx,dy);gl.uniform1f(P_BLUR.u.u_thr,thr);quad(P_BLUR,FULL);};
@@ -99,7 +100,7 @@ function frame(now){
   const tn=now/1000,rdt=tn-last,dt=Math.max(0,Math.min(rdt,1/20));last=tn;tAcc+=dt;frameNo++;
   windSm+=(ctl.wind-windSm)*Math.min(1,dt*1.2);
   mouse.vx*=Math.pow(.02,dt);mouse.vy*=Math.pow(.02,dt);mouse.cam+=((mouse.x*.5)-mouse.cam)*Math.min(1,dt*2);
-  stepSnow(dt,tAcc);render(tAcc);watchFrames(rdt);
+  stepSnow(dt,tAcc);if(scene.fx){FX.begin();scene.fx.step(dt,tAcc);FX.send();}render(tAcc);watchFrames(rdt);
 }
 
 /* ---------- input: swipe stirs the snow, a tap wakes a character or opens the message ---------- */
@@ -119,13 +120,13 @@ cv.addEventListener('pointerleave',()=>{mouse.on=0;});cv.addEventListener('point
 cv.addEventListener('pointerup',e=>{if(e.pointerType==='touch')mouse.on=0;const p=press;press=null;
   if(!p||performance.now()-p.t>600)return;const far=Math.hypot(e.clientX-p.x,e.clientY-p.y);
   if(far>60){blastAt=tAcc;UI.swiped();return;}if(far>12)return;
-  const h=hit(e.clientX,e.clientY);if(h){h.a.hop=tAcc;if(SND)SND.hit(h.a.snd);UI.bubble(h.a.say[h.a.said++%h.a.say.length],h.sx,h.sy);}else UI.open();});
+  const h=hit(e.clientX,e.clientY);if(h){h.a.hop=tAcc;if(SND)SND.hit(h.a.snd);UI.bubble(h.a.say[h.a.said++%h.a.say.length],h.sx,h.sy);}else if(!scene.fx||!scene.fx.tap||!scene.fx.tap(tAcc,(e.clientX-viewW/2)/(S*viewH),(e.clientY-(1-HORIZON_NDC)/2*viewH)/(S*viewH)))UI.open();else UI.swiped();});
 
 /* ---------- start, scene change, rotation ---------- */
 function fit(){viewW=innerWidth;viewH=innerHeight;sizeTargets();paint();}
 let fitTimer=0;addEventListener('resize',()=>{ // ignore the small height changes made by a phone's address bar
   if(innerWidth===viewW&&Math.abs(innerHeight-viewH)<130&&coarse)return;clearTimeout(fitTimer);fitTimer=setTimeout(fit,150);});
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());
-UI.onScene=id=>{THEME=SCENES[id];ctl.wind=THEME.wind??1.6;const k={rain:1,petals:2}[THEME.falls]||0,changed=k!==KIND;KIND=k;if(changed&&N)initFlakes(LEVELS[level].n);if(viewW)paint();if(SND)SND.scene();};
+UI.onScene=id=>{THEME=SCENES[id];ctl.wind=THEME.wind??1.6;const k={rain:1,petals:2,none:3}[THEME.falls]||0,changed=k!==KIND;KIND=k;if(changed&&viewW)initFlakes(LEVELS[level].n);if(viewW)paint();if(SND)SND.scene();};
 // wait for the friend's message to be unlocked, so no other scene ever flashes up first
 personal.then(()=>{if(SND)SND.init();UI.start(SCENES);fit();initFlakes(LEVELS[level].n);requestAnimationFrame(t=>{last=t/1000;frame(t);});});

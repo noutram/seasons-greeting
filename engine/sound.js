@@ -48,10 +48,23 @@ const SND=(()=>{
       [-6,0,7].forEach(c=>{const s=node('Oscillator',{type:'sawtooth',frequency:138,detune:c},g);s.start(t);s.stop(t+2.3);});},
     purr(o,t){const g=node('Gain',{gain:0},o),a=node('Gain',{gain:.5},g),b=node('BiquadFilter',{type:'bandpass',frequency:380,Q:.8},a),s=node('BufferSource',{buffer:noise,loop:true},b),l=node('Oscillator',{type:'triangle',frequency:23}),d=node('Gain',{gain:.5},a.gain);l.connect(d);
       g.gain.setValueAtTime(0,t);[[.25,1.6],[.8,1.6],[1,.5],[1.3,1.3],[1.9,1.3],[2.2,0]].forEach(([s,v])=>g.gain.linearRampToValueAtTime(v,t+s));s.start(t);l.start(t);s.stop(t+2.3);l.stop(t+2.3);},
+    /* New Year: fireworks a good way off, the bells of Westminster, a bus and a sparkler */
+    boom(o,t){t+=.12;const p=.85+Math.random()*.35;tone(o,t,'sine',82*p,.75,.006,.6,36*p);hiss(o,t,'lowpass',420*p,.5,.7,.006,.85,90);},
+    boomLow(o,t){t+=.18;tone(o,t,'sine',62,.8,.01,.9,30);hiss(o,t,'lowpass',260,.5,.7,.01,1.3,70);},
+    crackle(o,t){for(let i=0;i<16;i++)hiss(o,t+.1+Math.random()*1,'bandpass',2200+Math.random()*1800,1,.12+Math.random()*.2,.001,.03);},
+    bigben(o,t){const bell=(s,f,v,d)=>[[.5,.5,1.2],[1,.7,1],[1.19,.4,.8],[1.5,.2,.6],[2,.45,.6],[3,.12,.3]].forEach(([k,a,l])=>tone(o,t+s,'sine',f*k,v*a,.008,d*l));[415.3,370,329.6,246.9].forEach((f,i)=>bell(i*.55,f,.2,1.6));bell(2.7,164.8,.42,3);},
+    horn(o,t){[0,.2].forEach((s,i)=>{const b=node('BiquadFilter',{type:'lowpass',frequency:1100,Q:.7},o);[311,392].forEach(f=>tone(b,t+s,'triangle',f,.4,.02,i?.35:.12));});},
+    moo(o,t){const f=node('BiquadFilter',{type:'lowpass',frequency:900,Q:.5},o);voice(f,t,118,142,260,480,1.7,.3);voice(f,t+.27,142,100,480,330,1.7,1);},
+    moolet(o,t){const f=node('BiquadFilter',{type:'lowpass',frequency:1300,Q:.5},o);voice(f,t,215,262,380,720,1.3,.18);voice(f,t+.16,262,196,720,450,1.3,.5);},
+    bonsho(o,t){bowl(o,t,104,.75,6);tone(o,t,'sine',52,.35,.02,2.4);},
+    baa(o,t){[0,1,2,3,4].forEach(k=>voice(o,t+k*.13,k%2?330:365,k%2?345:330,900,1300,.8-.1*k,.15));},
+    roar(o,t){const f=node('BiquadFilter',{type:'lowpass',frequency:700,Q:.5},o);voice(f,t,85,120,300,600,1.4,.35);voice(f,t+.33,120,70,600,280,1.4,.75);hiss(o,t+.05,'lowpass',500,.6,.3,.15,.8,150);},
+    release(o,t){hiss(o,t,'bandpass',420,.7,.5,.12,.6,700);bowl(o,t+.1,372,.22,3);},
+    fizz(o,t){for(let i=0;i<26;i++)hiss(o,t+i*.035+Math.random()*.03,'bandpass',3200+Math.random()*2600,1.2,.16+.14*Math.random(),.002,.035);},
     card(o,t){hiss(o,t,'bandpass',2600,.6,.3,.03,.14,4200);hiss(o,t+.13,'bandpass',3600,.7,.2,.01,.09,2200);}};   // an envelope
 
   const LEVEL=.8;   // every scene's background
-  const LOUD={squawk:1.5,splash:1.8,mmmf:.8,snort:2,squeak:1,heckle:1,hoho:.75,sigh:1,grunt:.75,meow:1,quack:.9,rustle:1.8,chirp:1.3,pour:1.4,om:.5,bowl:.55,knock:.6};   // evens the taps out
+  const LOUD={squawk:1.5,splash:1.8,mmmf:.8,snort:2,squeak:1,heckle:1,hoho:.75,sigh:1,grunt:.75,meow:1,quack:.9,rustle:1.8,chirp:1.3,pour:1.4,om:.5,bowl:.55,knock:.6,boom:.3,boomLow:.32,crackle:.35,bigben:.4,horn:.4,fizz:.7,moo:.4,moolet:.42,release:.5,bonsho:.3,baa:.45,roar:.5};   // evens the taps out
 
   const hz=m=>440*2**((m-69)/12);
   const drops=(o,t,len,n,lo,hi,v)=>{for(let k=0;k<n;k++){const f=lo+Math.random()*(hi-lo);tone(o,t+Math.random()*len,'sine',f,v*(.4+Math.random()),.007,.04+Math.random()*.05,f*(1.3+Math.random()*.5));}};
@@ -98,6 +111,11 @@ const SND=(()=>{
     nap:piece('nap',.66,(o,t)=>{callCats().catch(()=>{});return wind(.045)(o,t);},(o,t,d,i)=>{if(i%16===12)TAPS.purr(soft(o,.2),t);}),
     wood:piece('wood',.98,wind(.075),(o,t,d,i)=>{if(i%45===40)owl(o,t);}),
     rain:piece('rain',.8,(o,t)=>[...drone(o,t,'bandpass',2900,.4,.085,.07,.18),...drone(o,t,'bandpass',1100,.5,.05,.05,.25),...wind(.075)(o,t)],(o,t,d)=>drops(o,t,d,7,1100,3200,.035)),
+    /* New Year, both Auld Lang Syne (auld.js): the second with a sparkler quietly fizzing */
+    auld:piece('auld',.95,wind(.03)),syne:piece('syne',1,null,(o,t,d)=>{for(let k=0;k<Math.round(d*14);k++)hiss(o,t+Math.random()*d,'bandpass',3500+Math.random()*2500,1.2,.012+Math.random()*.022,.002,.03);}),
+    skye:piece('skye',.95,wind(.035),(o,t,d)=>{for(let k=0;k<3;k++)if(Math.random()<.6)hiss(o,t+Math.random()*d,'bandpass',900+Math.random()*1500,1.5,.02+Math.random()*.03,.002,.04);}),   // a crackling fire
+    sakura:piece('sakura',1,wind(.025)),jasmine:piece('jasmine',.98,null),
+    glow:piece('glow',1,wind(.03)),
     /* zen: nothing but bowls, struck slowly and left to ring */
     bowls:{gain:.6,play(o,t,i){const [f,v,wait]=[[186,.42,9],[279,.26,7.5],[186,.34,10],[221,.36,9],[331,.2,6.5],[166,.42,11]][i%6];bowl(o,t+.05,f,v,13);return wait+Math.random()*1.5;}}};
 

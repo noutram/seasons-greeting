@@ -46,10 +46,10 @@ function upTex(canvas,old){const t=old||gl.createTexture();gl.bindTexture(gl.TEX
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}
 
 /* ---------- flakes ---------- */
-/* what falls: 0 snow, 1 rain, 2 petals. Rain and petals need far fewer than snow. */
+/* what falls: 0 snow, 1 rain, 2 petals, 3 nothing. Rain and petals need far fewer than snow. */
 let KIND=0;
 function initFlakes(n){
-  n=Math.round(n*[1,.3,.1][KIND]);N=n;const R=mulberry(99),pos=new Float32Array(4*n),vel=new Float32Array(4*n),prop=new Float32Array(4*n);
+  n=Math.round(n*[1,.3,.1,0][KIND]);N=n;const R=mulberry(99),pos=new Float32Array(4*n),vel=new Float32Array(4*n),prop=new Float32Array(4*n);
   for(let i=0;i<n;i++){const u=(i+.5)/n,d=Math.sqrt(D0*D0+u*(D1*D1-D0*D0)),sn=Math.pow(R(),1.7);
     const sp=KIND===1?6.5+3.5*sn:KIND===2?.95-.35*sn:2.15-1.25*sn+(R()-.5)*.3;prop.set([.013+.055*sn,sp,R()*100,d],4*i);
     const lim=d*TANH*(W/H)*1.4+3,top=CAM_Y+1.38*TANH*d+1.5;
@@ -63,7 +63,7 @@ function initFlakes(n){
     gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tfo[k]);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,posB[k]);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,1,velB[k]);}
   gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.bindVertexArray(null);set=0;
 }
-function stepSnow(dt,t){
+function stepSnow(dt,t){if(!N)return;
   const src=set,dst=1-set;gl.useProgram(P_UPD.p);const u=P_UPD.u;
   gl.uniform1f(u.u_kind,KIND);gl.uniform1f(u.u_dt,dt);gl.uniform1f(u.u_time,t);gl.uniform1f(u.u_asp,W/H);gl.uniform1f(u.u_wind,windSm);gl.uniform1f(u.u_gust,gustSm);
   gl.uniform1f(u.u_frame,frameNo%1000+Math.random());
